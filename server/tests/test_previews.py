@@ -135,6 +135,7 @@ def test_tiff_preview_handles_corrupt_file_without_failing_processing():
     assert result["preview"] is None and result["viewer"] is None
     assert result["meta"]["preview_note"]
 
+
 def test_summaries_from_add_ins_are_cut_to_size():
     s = previews.clean({"type": "table", "rows": [list(range(100))] * 1000, "lines": ["x" * 5000], "evil": 1,
                         "headers": {f"k{i}": "v" for i in range(50)}})
