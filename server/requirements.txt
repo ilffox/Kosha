@@ -14,4 +14,3 @@ numpy>=1.24          # faster common-part analysis on large installations
 cryptography>=41     # OpenID Connect sign-in: every signature algorithm (RS256 works without it)
 # only for PostgreSQL (KOSHA_DATABASE_URL); SQLite needs nothing extra
 # psycopg[binary]>=3.1
-
