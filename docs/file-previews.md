@@ -6,7 +6,7 @@ through their XML with document type declarations refused. Long files are cut, a
 
 | Files | What the viewer shows |
 | --- | --- |
-| DXF, DWG (with the converter), PDF, images, STL, SolidWorks (embedded picture) | The drawing, page, picture or 3D view, as before |
+| DXF, DWG (with the converter), PDF, images (including `.tif` and `.tiff`), STL, SolidWorks (embedded picture) | The drawing, page, picture or 3D view, as before; TIFF files show their first page as a PNG preview |
 | Text: `.txt`, `.md`, `.log`, `.json`, `.xml`, `.ini`, `.yaml`, CNC programs (`.nc`, `.tap`, `.gcode`) | The first 2,000 lines |
 | Tables: `.csv`, `.tsv` | The first 300 rows as a table |
 | Word `.docx` | The paragraphs and table rows |
