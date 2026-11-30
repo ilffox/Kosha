@@ -20,7 +20,7 @@ if grep -qs '^KOSHA_DATABASE_URL=postgres' "$ETC/kosha.env"; then
 fi
 
 id kosha >/dev/null 2>&1 || useradd --system --home "$DATA" --shell /usr/sbin/nologin kosha
-install -d -o kosha -g kosha -m 0750 "$DATA"
+install -d -o kosha -g kosha -m 0750 "$DATA" "$DATA/kompas-tmp"
 install -d -m 0755 "$APP" "$ETC"
 
 if [[ -d "$DATA/blobs" ]]; then
@@ -54,3 +54,4 @@ systemctl daemon-reload
 systemctl enable --now kosha.service kosha-backup.timer kosha-restore-test.timer
 systemctl restart kosha.service
 echo "Kosha is running on 127.0.0.1:8080. Put an HTTPS front end in front of it (see deploy/linux/Caddyfile.example)."
+
