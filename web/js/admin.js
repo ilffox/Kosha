@@ -333,4 +333,3 @@ export async function renderSearch(container, _m, params, { setTitle }) {
           h('td', { class: 'mono' }, c.number), h('td', null, c.title), h('td', null, h('span', { class: `chip st-${c.state}` }, c.state))))))) : null)));
   void can;
 }
-
