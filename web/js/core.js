@@ -429,4 +429,3 @@ export function thumb(doc, cls = 'mini') {
   if (doc.preview_kind) return h('img', { class: cls, src: fileUrl(doc.id, 'preview', doc.version), alt: '', loading: 'lazy' });
   return h('span', { class: `${cls} thumb-ph` }, icon(doc.doc_type === 'assembly' ? 'cube' : 'file', 16));
 }
-
