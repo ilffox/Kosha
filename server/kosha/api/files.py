@@ -516,7 +516,10 @@ def reprocess(req: Req):
     v = _version(req.int_param("id"), req)
     data = store.read_bytes(v["blob_sha"])
     r = cadproc.process(v["filename"], data)
-    upd = {"meta_json": json.dumps({**json.loads(v["meta_json"] or "{}"), **r["meta"]})}
+    meta = {**json.loads(v["meta_json"] or "{}"), **r["meta"]}
+    if r["preview"]:
+        meta.pop("preview_note", None)
+    upd = {"meta_json": json.dumps(meta)}
     if r["preview"]:
         upd["preview_kind"] = r["preview"][0]
         upd["preview_sha"] = store.put_bytes(r["preview"][1])[0]
@@ -536,10 +539,13 @@ def reprocess_all(req: Req):
     def work():
         for row in db.rows("SELECT v.id, v.blob_sha, v.meta_json, d.filename FROM versions v JOIN documents d ON "
                            "d.id = v.document_id AND v.version = d.latest_version WHERE d.deleted = 0 AND "
-                           "(v.preview_sha IS NULL OR d.ext IN ('dwg','dxf'))"):
+                           "(v.preview_sha IS NULL OR d.ext IN ('dwg','dxf','m3d','a3d'))"):
             try:
                 r = cadproc.process(row["filename"], store.read_bytes(row["blob_sha"]))
-                upd = {"meta_json": json.dumps({**json.loads(row["meta_json"] or "{}"), **r["meta"]})}
+                meta = {**json.loads(row["meta_json"] or "{}"), **r["meta"]}
+                if r["preview"]:
+                    meta.pop("preview_note", None)
+                upd = {"meta_json": json.dumps(meta)}
                 if r["preview"]:
                     upd.update(preview_kind=r["preview"][0], preview_sha=store.put_bytes(r["preview"][1])[0])
                 if r["viewer"]:
@@ -553,3 +559,4 @@ def reprocess_all(req: Req):
 
     threading.Thread(target=work, daemon=True).start()
     return {"started": True}
+
