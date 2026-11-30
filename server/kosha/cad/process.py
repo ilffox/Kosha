@@ -153,6 +153,7 @@ def _tiff_preview(data: bytes) -> bytes:
             image.save(buf, format="PNG")
             return buf.getvalue()
 
+
 def _pdf_thumb(data: bytes) -> bytes | None:
     try:
         import pypdfium2 as pdfium  # optional dependency
