@@ -49,4 +49,3 @@ Three add-in kinds extend this (see the [SDK README](../sdk/python/README.md#fil
 
 **Admin › Add-ins › By kind** lists every kind, the add-ins of each kind that are installed, where they run, and
 how to start a new one with the SDK.
-
