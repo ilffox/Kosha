@@ -9,6 +9,7 @@ User=kosha
 Group=kosha
 WorkingDirectory=/opt/kosha/server
 EnvironmentFile=/etc/kosha/kosha.env
+Environment=KOSHA_KOMPAS_TMP=/var/lib/kosha/kompas-tmp
 ExecStart=/opt/kosha/venv/bin/python -m kosha
 Restart=on-failure
 RestartSec=5
@@ -22,3 +23,4 @@ MemoryMax=4G
 
 [Install]
 WantedBy=multi-user.target
+
