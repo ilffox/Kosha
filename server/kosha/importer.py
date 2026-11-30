@@ -49,13 +49,14 @@ log = logging.getLogger("kosha.import")
 JUNK = re.compile(r"(^~\$|^\.|\.(bak|dwl2?|tmp|sv\$|ac\$|lck|log|swp|db)$|^thumbs\.db$|^desktop\.ini$|^~.*\.tmp$)", re.I)
 TYPE_GROUPS = {
     "solidworks": {"sldprt", "sldasm", "slddrw"},
+    "kompas": {"m3d", "a3d"},
     "cad2d": {"dwg", "dxf"},
     "pdf": {"pdf"},
     "neutral3d": {"step", "stp", "igs", "iges", "x_t", "stl"},
     "office": {"xlsx", "xls", "docx", "doc", "csv", "txt", "pptx"},
     "images": {"png", "jpg", "jpeg", "tif", "tiff", "bmp"},
 }
-DEFAULT_GROUPS = ["solidworks", "cad2d", "pdf", "neutral3d"]
+DEFAULT_GROUPS = ["solidworks", "kompas", "cad2d", "pdf", "neutral3d"]
 # archives are unpacked within these limits (a damaged or hostile archive is reported, never half-imported)
 ZIP_MAX_FILES = 20000
 ZIP_MAX_BYTES = 4 * 1024 ** 3
@@ -662,3 +663,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
