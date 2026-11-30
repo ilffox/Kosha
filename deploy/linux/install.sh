@@ -54,4 +54,3 @@ systemctl daemon-reload
 systemctl enable --now kosha.service kosha-backup.timer kosha-restore-test.timer
 systemctl restart kosha.service
 echo "Kosha is running on 127.0.0.1:8080. Put an HTTPS front end in front of it (see deploy/linux/Caddyfile.example)."
-
