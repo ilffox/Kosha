@@ -7,6 +7,7 @@ import zipfile
 from email.message import EmailMessage
 
 import openpyxl
+from PIL import Image
 
 from kosha import previews
 from kosha.cad import process as cadproc
@@ -110,6 +111,29 @@ def test_video_plays_from_the_file_itself():
     r = cadproc.process("test run.mp4", data)
     assert r["viewer"] == ("mp4", data) and r["preview"][0] == "svg" and b"Video" in r["preview"][1]
     assert cadproc.doc_type("test run.mp4") == "video" and cadproc.doc_type("a.eml") == "email"
+
+
+def test_tiff_preview_renders_first_page_as_png():
+    first = Image.new("RGB", (32, 20), "red")
+    second = Image.new("RGB", (32, 20), "blue")
+    buf = io.BytesIO()
+    first.save(buf, format="TIFF", save_all=True, append_images=[second])
+
+    result = cadproc.process("scan.TIFF", buf.getvalue())
+
+    assert cadproc.doc_type("scan.TIFF") == "image"
+    assert result["preview"][0] == result["viewer"][0] == "png"
+    assert result["preview"][1].startswith(bytes((137, 80, 78, 71, 13, 10, 26, 10)))
+    with Image.open(io.BytesIO(result["viewer"][1])) as rendered:
+        assert rendered.size == (32, 20)
+        assert rendered.getpixel((0, 0)) == (255, 0, 0)
+
+
+def test_tiff_preview_handles_corrupt_file_without_failing_processing():
+    result = cadproc.process("broken.tif", b"not a TIFF")
+
+    assert result["preview"] is None and result["viewer"] is None
+    assert result["meta"]["preview_note"]
 
 
 def test_summaries_from_add_ins_are_cut_to_size():

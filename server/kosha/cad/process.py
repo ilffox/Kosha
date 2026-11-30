@@ -18,6 +18,7 @@ DOC_TYPES = {
     "pdf": "pdf",
     "step": "model", "stp": "model", "igs": "model", "iges": "model", "x_t": "model", "stl": "model",
     "png": "image", "jpg": "image", "jpeg": "image", "gif": "image", "bmp": "image", "webp": "image",
+    "tif": "image", "tiff": "image",
     "xlsx": "document", "xls": "document", "docx": "document", "doc": "document", "txt": "document",
     "csv": "document", "pptx": "document", "tsv": "document", "md": "document", "log": "document",
     "json": "document", "xml": "document", "xlsm": "document", "nc": "document", "tap": "document",
@@ -89,6 +90,10 @@ def process(filename: str, data: bytes) -> dict:
             png = _pdf_thumb(data)
             if png:
                 out["preview"] = ("png", png)
+        elif ext in ("tif", "tiff"):
+            png = _tiff_preview(data)
+            out["preview"] = ("png", png)
+            out["viewer"] = ("png", png)
         elif ext in IMAGE_MIME:
             out["preview"] = (ext, data)
             out["viewer"] = (ext, data)
@@ -122,6 +127,31 @@ def _dxf(out: dict, data: bytes, name: str) -> None:
 
 def mesh_signature(st: dict) -> dict:
     return {"v": 1, "kind": "mesh", "bbox": st["bbox"], "area": st["area"], "volume": st["volume"]}
+
+
+def _tiff_preview(data: bytes) -> bytes:
+    """Render the first TIFF page as a browser-friendly PNG thumbnail."""
+    import warnings
+
+    from PIL import Image, ImageOps
+
+    max_pixels = 50_000_000
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Image.DecompressionBombWarning)
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format != "TIFF":
+                raise ValueError("The file is not a TIFF image.")
+            image.seek(0)
+            if image.width * image.height > max_pixels:
+                raise ValueError("The TIFF image is larger than 50,000,000 pixels.")
+            image.load()
+            image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            image = ImageOps.exif_transpose(image)
+            if image.mode not in ("RGB", "RGBA"):
+                image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+            buf = io.BytesIO()
+            image.save(buf, format="PNG")
+            return buf.getvalue()
 
 
 def _pdf_thumb(data: bytes) -> bytes | None:
