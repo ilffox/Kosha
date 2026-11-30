@@ -25,15 +25,16 @@ classifiers = [
 ]
 dependencies = [
   "starlette>=0.37",
-  "Pillow>=10.0",
   "uvicorn>=0.29",
   "python-multipart>=0.0.9",
   "PyJWT>=2.8",
   "PyYAML>=6.0",
+  "Pillow>=10.0",
 ]
 
 [project.optional-dependencies]
 full = ["openpyxl>=3.1", "pypdfium2>=4.0", "numpy>=1.24", "cryptography>=41"]
+kompas = ["pywin32>=306; sys_platform == 'win32'"]
 postgres = ["psycopg[binary]>=3.1"]   # KOSHA_DATABASE_URL=postgresql://...
 dev = ["openpyxl>=3.1", "pytest>=8", "ruff>=0.5"]
 

@@ -40,7 +40,8 @@ export async function renderAdmin(container, _m, params, { setTitle }) {
   return () => { while (cleanups.length) { try { cleanups.pop()(); } catch (e) { /* ignore */ } } };
 }
 
-const GROUPS = [['solidworks', 'SolidWorks (.sldprt .sldasm .slddrw)'], ['cad2d', 'AutoCAD / GStarCAD (.dwg .dxf)'], ['pdf', 'PDF'],
+const GROUPS = [['solidworks', 'SolidWorks (.sldprt .sldasm .slddrw)'], ['kompas', 'KOMPAS-3D (.m3d .a3d)'],
+  ['cad2d', 'AutoCAD / GStarCAD (.dwg .dxf)'], ['pdf', 'PDF'],
   ['neutral3d', 'STEP / IGES / STL'], ['office', 'Excel / Word'], ['images', 'Images (.png .jpg .tif)']];
 
 async function legacyImport(body) {
@@ -292,7 +293,9 @@ async function cad(body) {
     h('p', { class: 'muted' }, 'After installing a converter, regenerate previews for files that were added before.'),
     h('div', null, h('button', { class: 'btn', onclick: async () => { try { await post('/api/documents/reprocess-all'); toast('Regenerating previews in the background', 'ok'); } catch (e) { fail(e); } } }, icon('refresh', 16), 'Regenerate previews')),
     h('h2', null, 'SolidWorks'),
-    h('p', { class: 'muted', style: { margin: 0, lineHeight: 1.5 } }, 'Install Kosha add-in on each SolidWorks 2021 PC (see addins/solidworks/README.md). It checks files in with their custom properties, a 3D model for the viewer and the assembly structure for the BOM. Files added through the browser show the preview image SolidWorks embeds, when one is present.')));
+    h('p', { class: 'muted', style: { margin: 0, lineHeight: 1.5 } }, 'Install Kosha add-in on each SolidWorks 2021 PC (see addins/solidworks/README.md). It checks files in with their custom properties, a 3D model for the viewer and the assembly structure for the BOM. Files added through the browser show the preview image SolidWorks embeds, when one is present.'),
+    h('h2', null, 'KOMPAS-3D previews'),
+    h('p', { class: 'muted', style: { margin: 0, lineHeight: 1.5 } }, 'Kosha asks KOMPAS-3D to render .m3d parts and .a3d assemblies to PNG. Windows servers use Automation with pywin32. Linux servers use KsAPI from KOMPAS-3D v24+; KOMPAS must be running in the same user graphical session. The default Linux systemd service is headless, so it needs a graphical session configured for its service account. Use Regenerate previews for files added before KOMPAS-3D was installed.')));
 }
 
 async function audit(body) {

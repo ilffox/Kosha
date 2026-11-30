@@ -76,7 +76,7 @@ TYPE_GROUPS = {
     "spreadsheet": ("Spreadsheets", ("xlsx", "xlsm", "xls", "csv", "tsv", "ods")),
     "document": ("Documents", ("docx", "doc", "odt", "txt", "rtf", "md")),
     "presentation": ("Presentations", ("pptx", "ppt", "odp")),
-    "cad": ("CAD files", ("dwg", "dxf", "step", "stp", "igs", "iges", "stl", "sldprt", "sldasm", "slddrw", "x_t")),
+    "cad": ("CAD files", ("dwg", "dxf", "step", "stp", "igs", "iges", "stl", "sldprt", "sldasm", "slddrw", "m3d", "a3d", "x_t")),
     "email": ("E-mails", ("eml", "msg")),
 }
 TYPE_LABEL = {**{k: v[0] for k, v in TYPE_GROUPS.items()}, "other": "Other files", "link": "Web links", "note": "Notes"}
@@ -514,8 +514,8 @@ class TextExtractor:
 
     readers: dict[str, Callable[["TextExtractor", bytes, str], Extracted]] = {}
     ZIP_PART_LIMIT = 300 * 1024 * 1024       # uncompressed size of one part we are willing to read
-    CAD_EXTS = ("dwg", "dxf", "step", "stp", "igs", "iges", "stl", "sldprt", "sldasm", "slddrw", "x_t")
-    PREVIEW_EXTS = ("pdf", "dxf", "dwg", "stl", "sldprt", "sldasm", "slddrw")
+    CAD_EXTS = ("dwg", "dxf", "step", "stp", "igs", "iges", "stl", "sldprt", "sldasm", "slddrw", "m3d", "a3d", "x_t")
+    PREVIEW_EXTS = ("pdf", "dxf", "dwg", "stl", "sldprt", "sldasm", "slddrw", "m3d", "a3d")
     TEXT_EXTS = ("txt", "csv", "tsv", "md", "log", "json", "xml", "ini", "cfg", "yaml", "yml", "rtf")
 
     def __init__(self, options: dict | None = None):

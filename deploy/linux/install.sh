@@ -20,7 +20,7 @@ if grep -qs '^KOSHA_DATABASE_URL=postgres' "$ETC/kosha.env"; then
 fi
 
 id kosha >/dev/null 2>&1 || useradd --system --home "$DATA" --shell /usr/sbin/nologin kosha
-install -d -o kosha -g kosha -m 0750 "$DATA"
+install -d -o kosha -g kosha -m 0750 "$DATA" "$DATA/kompas-tmp"
 install -d -m 0755 "$APP" "$ETC"
 
 if [[ -d "$DATA/blobs" ]]; then

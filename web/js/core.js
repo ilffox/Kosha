@@ -122,8 +122,8 @@ export function logo(size = 30) {
   return s;
 }
 
-const TYPE_LABEL = { sldprt: 'SLDPRT', sldasm: 'SLDASM', slddrw: 'SLDDRW', dwg: 'DWG', dxf: 'DXF', pdf: 'PDF', stl: 'STL', step: 'STEP', stp: 'STEP' };
-const TYPE_TINT = new Set(['sldprt', 'sldasm', 'slddrw', 'dwg', 'dxf', 'pdf', 'stl']);   // .chip.type.t-<ext> in app.css
+const TYPE_LABEL = { sldprt: 'SLDPRT', sldasm: 'SLDASM', slddrw: 'SLDDRW', m3d: 'M3D', a3d: 'A3D', dwg: 'DWG', dxf: 'DXF', pdf: 'PDF', stl: 'STL', step: 'STEP', stp: 'STEP' };
+const TYPE_TINT = new Set(['sldprt', 'sldasm', 'slddrw', 'm3d', 'a3d', 'dwg', 'dxf', 'pdf', 'stl']);   // .chip.type.t-<ext> in app.css
 export function typeChip(ext) {
   const e = (ext || '').toLowerCase();
   return h('span', { class: `chip type${TYPE_TINT.has(e) ? ' t-' + e : ''}` }, TYPE_LABEL[e] || e.toUpperCase() || 'FILE');

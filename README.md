@@ -44,7 +44,7 @@ a browser client, CAD and Office add-ins, and no per-user fees.
 | Area | What Kosha does |
 | --- | --- |
 | **Revision control** | Check-out locks a file; check-in creates a version. Revisions run A, B, C… (skipping I, O, Q, S, X, Z as ASME Y14.35 recommends). Lifecycle *In work → In review → Released → Obsolete*, with role checks. Released revisions are locked; **Revise** starts the next one. Everything is in the audit log. |
-| **All engineering data** | Folders by product line hold SolidWorks, DWG, DXF, PDF, STEP, STL, Office files and images. Files link to **items** (the part master) by part number, read from the file name, the DWG/DXF title block or SolidWorks custom properties. |
+| **All engineering data** | Folders by product line hold SolidWorks, KOMPAS-3D, DWG, DXF, PDF, STEP, STL, Office files and images. Files link to **items** (the part master) by part number, read from the file name, the DWG/DXF title block or SolidWorks custom properties. |
 | **Engineering BOMs** | Built from CAD assembly structure at check-in, imported from a BOM table (indented numbers create sub-assemblies), or edited by hand. Validation (unreleased parts, missing material, duplicates, loops), comparison between revisions, Excel export, copy forward on revise. |
 | **Manufacturing BOMs** | How the workshop builds each assembly: parts issued at each operation of a process plan (work centres, set-up and run times, instructions), sub-assemblies built with their parent, parts added for manufacturing. Checked against the engineering BOM down to every part, released after it, carried to the next revision, and sent to the ERP with its operations when the ERP builds from manufacturing BOMs. See [manufacturing BOMs](docs/manufacturing-bom.md). |
 | **Options and variants** | Configurable products: options and choices (motor power, voltage, seal), one BOM with every alternative and a rule on each line that is not always used (`MOTOR in (5K5, 7K5) and VOLTAGE = 415`), constraints between options, the BOM of any combination, a check of every combination, and variants saved for orders with their BOM kept as it was; machines can be recorded from a variant. See [options and variants](docs/options-and-variants.md). |
@@ -247,7 +247,7 @@ switched off automatically and the admin is told why; Kosha carries on without i
 
 ```text
 server/kosha/        Python server (Starlette; SQLite or PostgreSQL): REST API, lifecycle, BOMs, ERP queue, add-ins
-server/kosha/cad/    DXF reader and SVG renderer, DWG conversion, SolidWorks preview reader, STL tools
+server/kosha/cad/    DXF reader and SVG renderer, DWG conversion, SolidWorks and KOMPAS preview readers, STL tools
 server/tests/        unit tests (pytest) and end-to-end suites with a simulated ERPNext
 web/                 browser client (plain JavaScript modules, no build step)
 sdk/python/          add-in SDK (Apache-2.0): manifest, base classes, safe HTTP, conformance tests
@@ -316,9 +316,13 @@ Design offices and small to mid-sized manufacturers that keep drawings on a
 file share today and want revision control, releases and BOMs without a per-user licence.
 
 **Which CAD programs and file types does it support?**
-SolidWorks (parts, assemblies, drawings and custom properties), AutoCAD and GStarCAD (DWG and DXF with
-title-block reading), STEP and STL models, PDFs, Office files and images. DXF and DWG drawings and 3D
-models are viewed in the browser.
+SolidWorks (parts, assemblies, drawings and custom properties), KOMPAS-3D models (`.m3d`, `.a3d`),
+AutoCAD and GStarCAD (DWG and DXF with title-block reading), STEP and STL models, PDFs, Office files
+and images. DXF and DWG drawings and model previews are viewed in the browser. KOMPAS-3D model previews
+require KOMPAS-3D on the server. Windows uses `pywin32`; Linux uses KsAPI from KOMPAS-3D v24+ and needs a running
+KOMPAS instance in the same user's graphical session as Kosha. The default Linux systemd service is headless, so
+configure a graphical session for the service account before expecting Linux KOMPAS previews; see
+[`docs/file-previews.md`](docs/file-previews.md).
 
 **Which ERP systems does it connect to?**
 ERPNext, Odoo and Dolibarr through official connector add-ins, and any other ERP through the file-exchange

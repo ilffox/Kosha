@@ -8,12 +8,12 @@ import logging
 import math
 
 from .. import previews
-from . import dwg, dxf, mesh, solidworks
+from . import dwg, dxf, kompas, mesh, solidworks
 
 log = logging.getLogger("kosha.cad")
 
 DOC_TYPES = {
-    "sldprt": "part", "sldasm": "assembly", "slddrw": "drawing",
+    "sldprt": "part", "sldasm": "assembly", "slddrw": "drawing",\n    "m3d": "part", "a3d": "assembly",
     "dwg": "drawing", "dxf": "drawing",
     "pdf": "pdf",
     "step": "model", "stp": "model", "igs": "model", "iges": "model", "x_t": "model", "stl": "model",
@@ -27,7 +27,7 @@ DOC_TYPES = {
 }
 
 CAD_LABEL = {
-    "sldprt": "SolidWorks part", "sldasm": "SolidWorks assembly", "slddrw": "SolidWorks drawing",
+    "sldprt": "SolidWorks part", "sldasm": "SolidWorks assembly", "slddrw": "SolidWorks drawing",\n    "m3d": "KOMPAS-3D part", "a3d": "KOMPAS-3D assembly",
     "dwg": "DWG drawing (AutoCAD / GStarCAD)", "dxf": "DXF drawing", "pdf": "PDF", "step": "STEP model",
     "stp": "STEP model", "stl": "STL mesh", "igs": "IGES model", "iges": "IGES model",
     "docx": "Word document", "xlsx": "Excel workbook", "xlsm": "Excel workbook", "pptx": "PowerPoint slides",
@@ -76,6 +76,16 @@ def process(filename: str, data: bytes) -> dict:
             if ext in ("sldasm", "slddrw"):
                 refs = solidworks.referenced_files(data)
                 out["meta"]["references"] = refs
+        elif ext in ("m3d", "a3d"):
+            png, note = kompas.render_preview(filename, data)
+            if not png:
+                # Some KOMPAS versions may embed the same PNG thumbnail used by SolidWorks.
+                png = solidworks.extract_preview(data)
+            if png:
+                out["preview"] = ("png", png)
+                out["viewer"] = ("png", png)
+            else:
+                out["meta"]["preview_note"] = note
         elif ext == "stl":
             st = mesh.stats(data)
             if st:
