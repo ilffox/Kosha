@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import importlib
+import logging
 import os
 import sys
 import tempfile
@@ -11,6 +12,7 @@ import threading
 from pathlib import Path
 
 _LOCK = threading.Lock()
+log = logging.getLogger("kosha.cad.kompas")
 MAX_PIXELS = 50_000_000
 THUMBNAIL_SIZE = (1600, 1600)
 
@@ -27,8 +29,9 @@ def render_preview(filename: str, data: bytes) -> tuple[bytes | None, str | None
             pythoncom.CoInitialize()
             try:
                 return _render_with_kompas(filename, data, DispatchEx)
-            except Exception:
-                return None, "KOMPAS-3D could not render this file. Check that it opens in KOMPAS-3D."
+            except Exception as e:
+                log.exception("KOMPAS Windows Automation failed for %s", filename)
+                return None, f"KOMPAS-3D preview failed ({e.__class__.__name__}). See the server log for details."
             finally:
                 pythoncom.CoUninitialize()
         return _render_with_ksapi(filename, data)
@@ -43,15 +46,16 @@ def _render_with_kompas(filename: str, data: bytes, dispatch_ex) -> tuple[bytes 
         with open(source, "wb") as f:
             f.write(data)
 
-        # KOMPAS-3D v18+ registers API 7; older installations expose API 5.
-        for prog_id in ("KOMPAS.Application.7", "KOMPAS.Application.5"):
+        # This renderer uses the API 5 KompasObject interface (Document3D,
+        # RasterFormatParam). API 7 has a different IApplication object model.
+        for prog_id in ("KOMPAS.Application.5",):
             try:
                 app = dispatch_ex(prog_id)
                 break
             except Exception:
                 continue
         if app is None:
-            return None, "KOMPAS-3D is not installed or its Automation API is unavailable on the server."
+            return None, "KOMPAS-3D API 5 Automation is unavailable. Check that KOMPAS-3D is installed on the server."
 
         try:
             app.Visible = False
@@ -146,8 +150,9 @@ def _render_with_ksapi(filename: str, data: bytes) -> tuple[bytes | None, str | 
             if not thumbnail:
                 return None, "KOMPAS-3D exported an invalid or oversized preview image."
             return thumbnail, None
-        except Exception:
-            return None, "KOMPAS-3D could not render this file. Check that it opens in KOMPAS-3D."
+        except Exception as e:
+            log.exception("KOMPAS Linux KsAPI failed for %s", filename)
+            return None, f"KOMPAS-3D preview failed ({e.__class__.__name__}). See the server log for details."
         finally:
             if "raster" in locals():
                 try:
