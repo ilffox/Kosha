@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Kosha server — Python 3.10 or newer. The same list is in pyproject.toml.
 starlette>=0.37
+Pillow>=10.0        # TIFF previews
 uvicorn>=0.29
 python-multipart>=0.0.9
 PyJWT>=2.8
