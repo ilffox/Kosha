@@ -364,4 +364,3 @@ privately as described in [SECURITY.md](SECURITY.md).
 
 "Kosha" and the Kosha logo are covered by the [trademark policy](TRADEMARKS.md); logo files and colours are in
 [docs/brand](docs/brand/README.md).
-
