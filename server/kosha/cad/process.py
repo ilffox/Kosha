@@ -13,7 +13,8 @@ from . import dwg, dxf, kompas, mesh, solidworks
 log = logging.getLogger("kosha.cad")
 
 DOC_TYPES = {
-    "sldprt": "part", "sldasm": "assembly", "slddrw": "drawing",\n    "m3d": "part", "a3d": "assembly",
+    "sldprt": "part", "sldasm": "assembly", "slddrw": "drawing",
+    "m3d": "part", "a3d": "assembly",
     "dwg": "drawing", "dxf": "drawing",
     "pdf": "pdf",
     "step": "model", "stp": "model", "igs": "model", "iges": "model", "x_t": "model", "stl": "model",
@@ -27,7 +28,8 @@ DOC_TYPES = {
 }
 
 CAD_LABEL = {
-    "sldprt": "SolidWorks part", "sldasm": "SolidWorks assembly", "slddrw": "SolidWorks drawing",\n    "m3d": "KOMPAS-3D part", "a3d": "KOMPAS-3D assembly",
+    "sldprt": "SolidWorks part", "sldasm": "SolidWorks assembly", "slddrw": "SolidWorks drawing",
+    "m3d": "KOMPAS-3D part", "a3d": "KOMPAS-3D assembly",
     "dwg": "DWG drawing (AutoCAD / GStarCAD)", "dxf": "DXF drawing", "pdf": "PDF", "step": "STEP model",
     "stp": "STEP model", "stl": "STL mesh", "igs": "IGES model", "iges": "IGES model",
     "docx": "Word document", "xlsx": "Excel workbook", "xlsm": "Excel workbook", "pptx": "PowerPoint slides",
